@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Alquiler de Cuartos</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-home"></i> Panel Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" class="nav-link" data-section="cuartos"><i class="fas fa-bed"></i> Gestión de Cuartos</a></li>
+                    <li><a href="#" class="nav-link" data-section="inquilinos"><i class="fas fa-users"></i> Gestión de Inquilinos</a></li>
+                    <li><a href="#" class="nav-link" data-section="pagos"><i class="fas fa-money-bill-wave"></i> Gestión de Pagos</a></li>
+                    <li><a href="#" class="nav-link" data-section="mensajes"><i class="fas fa-envelope"></i> Mensajes</a></li>
+                    <li><a href="#" class="nav-link" data-section="notificaciones"><i class="fas fa-bell"></i> Notificaciones</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline btn-full"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="section-title">Dashboard</h1>
+                <div class="user-info">
+                    <span>Hola, Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <div class="content">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Cuartos</h3>
+                                <span id="total-cuartos">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Inquilinos Activos</h3>
+                                <span id="total-inquilinos">0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Ingresos Mensuales</h3>
+                                <span id="ingresos-mensuales">S/ 0</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pagos Pendientes</h3>
+                                <span id="pagos-pendientes">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Próximos Vencimientos</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="proximos-vencimientos">
+                                    <!-- Los vencimientos se cargarán aquí -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>Estado de Cuartos</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="estado-cuartos-chart">
+                                    <!-- Gráfico de estado de cuartos -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Gestión de Cuartos Section -->
+                <section id="cuartos-section" class="section">
+                    <div class="section-header">
+                        <h2>Gestión de Cuartos</h2>
+                        <button class="btn btn-primary" id="btn-agregar-cuarto"><i class="fas fa-plus"></i> Agregar Cuarto</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Número</th>
+                                    <th>Precio</th>
+                                    <th>Estado</th>
+                                    <th>Inquilino</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-cuartos">
+                                <!-- Los cuartos se cargarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Gestión de Inquilinos Section -->
+                <section id="inquilinos-section" class="section">
+                    <div class="section-header">
+                        <h2>Gestión de Inquilinos</h2>
+                        <button class="btn btn-primary" id="btn-agregar-inquilino"><i class="fas fa-plus"></i> Registrar Inquilino</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>DNI</th>
+                                    <th>Teléfono</th>
+                                    <th>Cuarto</th>
+                                    <th>Fecha Ingreso</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-inquilinos">
+                                <!-- Los inquilinos se cargarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Gestión de Pagos Section -->
+                <section id="pagos-section" class="section">
+                    <div class="section-header">
+                        <h2>Gestión de Pagos</h2>
+                    </div>
+                    <div class="filters">
+                        <select id="filtro-estado-pagos">
+                            <option value="todos">Todos los estados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="pagado">Pagados</option>
+                        </select>
+                        <select id="filtro-tipo-pagos">
+                            <option value="todos">Todos los tipos</option>
+                            <option value="alquiler">Alquiler</option>
+                            <option value="luz">Luz</option>
+                            <option value="agua">Agua</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Inquilino</th>
+                                    <th>Tipo</th>
+                                    <th>Monto</th>
+                                    <th>Vencimiento</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-pagos">
+                                <!-- Los pagos se cargarán aquí -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Mensajes Section -->
+                <section id="mensajes-section" class="section">
+                    <div class="section-header">
+                        <h2>Mensajes de Inquilinos</h2>
+                    </div>
+                    <div class="messages-container">
+                        <div class="messages-list" id="lista-mensajes">
+                            <!-- Los mensajes se cargarán aquí -->
+                        </div>
+                        <div class="message-detail" id="detalle-mensaje">
+                            <div class="no-message-selected">
+                                <i class="fas fa-envelope-open-text fa-3x"></i>
+                                <p>Selecciona un mensaje para ver su contenido</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notificaciones Section -->
+                <section id="notificaciones-section" class="section">
+                    <div class="section-header">
+                        <h2>Notificaciones</h2>
+                    </div>
+                    <div class="notifications-list" id="lista-notificaciones">
+                        <!-- Las notificaciones se cargarán aquí -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal para agregar/editar cuarto -->
+    <div id="modal-cuarto" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-cuarto-titulo">Agregar Cuarto</h2>
+            <form id="form-cuarto">
+                <input type="hidden" id="cuarto-id">
+                <div class="form-group">
+                    <label for="numero-cuarto">Número de Cuarto</label>
+                    <input type="text" id="numero-cuarto" required>
+                </div>
+                <div class="form-group">
+                    <label for="precio-cuarto">Precio (S/)</label>
+                    <input type="number" id="precio-cuarto" required>
+                </div>
+                <div class="form-group">
+                    <label for="estado-cuarto">Estado</label>
+                    <select id="estado-cuarto" required>
+                        <option value="disponible">Disponible</option>
+                        <option value="ocupado">Ocupado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="tamano-cuarto">Tamaño (m²)</label>
+                    <input type="text" id="tamano-cuarto">
+                </div>
+                <div class="form-group">
+                    <label for="caracteristicas-cuarto">Características</label>
+                    <textarea id="caracteristicas-cuarto" rows="3"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-cuarto">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar inquilino -->
+    <div id="modal-inquilino" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-inquilino-titulo">Registrar Inquilino</h2>
+            <form id="form-inquilino">
+                <input type="hidden" id="inquilino-id">
+                <div class="form-group">
+                    <label for="nombre-inquilino">Nombre Completo</label>
+                    <input type="text" id="nombre-inquilino" required>
+                </div>
+                <div class="form-group">
+                    <label for="dni-inquilino">DNI</label>
+                    <input type="text" id="dni-inquilino" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono-inquilino">Teléfono</label>
+                    <input type="text" id="telefono-inquilino" required>
+                </div>
+                <div class="form-group">
+                    <label for="email-inquilino">Email</label>
+                    <input type="email" id="email-inquilino">
+                </div>
+                <div class="form-group">
+                    <label for="cuarto-inquilino">Cuarto Asignado</label>
+                    <select id="cuarto-inquilino" required>
+                        <option value="">Seleccionar cuarto</option>
+                        <!-- Las opciones se cargarán dinámicamente -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fecha-ingreso">Fecha de Ingreso</label>
+                    <input type="date" id="fecha-ingreso" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-inquilino">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

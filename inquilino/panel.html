@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel del Inquilino - Alquiler de Cuartos</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="user.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="user-container">
+        <!-- Header -->
+        <header class="user-header">
+            <div class="header-content">
+                <h1><i class="fas fa-home"></i> Panel del Inquilino</h1>
+                <div class="user-actions">
+                    <div class="user-info">
+                        <span id="nombre-inquilino">Inquilino</span>
+                        <div class="avatar">I</div>
+                    </div>
+                    <a href="../index.html" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="user-main">
+            <!-- Sidebar Navigation -->
+            <aside class="user-sidebar">
+                <nav class="user-nav">
+                    <ul>
+                        <li><a href="#" class="user-nav-link active" data-section="resumen"><i class="fas fa-tachometer-alt"></i> Resumen</a></li>
+                        <li><a href="#" class="user-nav-link" data-section="pagos"><i class="fas fa-money-bill-wave"></i> Mis Pagos</a></li>
+                        <li><a href="#" class="user-nav-link" data-section="mensajes"><i class="fas fa-envelope"></i> Mensajes</a></li>
+                        <li><a href="#" class="user-nav-link" data-section="notificaciones"><i class="fas fa-bell"></i> Notificaciones</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <!-- Content Area -->
+            <section class="user-content">
+                <!-- Resumen Section -->
+                <div id="resumen-section" class="user-section active">
+                    <h2>Resumen</h2>
+                    
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Mi Cuarto</h3>
+                                <div id="info-cuarto">
+                                    <!-- Información del cuarto se cargará aquí -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="info-card">
+                            <div class="card-icon">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="card-content">
+                                <h3>Pagos Pendientes</h3>
+                                <div id="pagos-pendientes-resumen">
+                                    <!-- Pagos pendientes se cargarán aquí -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="proximos-vencimientos">
+                        <h3>Próximos Vencimientos</h3>
+                        <div id="lista-vencimientos">
+                            <!-- Lista de vencimientos se cargará aquí -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagos Section -->
+                <div id="pagos-section" class="user-section">
+                    <div class="section-header">
+                        <h2>Mis Pagos</h2>
+                    </div>
+                    
+                    <div class="pagos-filters">
+                        <select id="filtro-estado-mis-pagos">
+                            <option value="todos">Todos los estados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="pagado">Pagados</option>
+                        </select>
+                    </div>
+                    
+                    <div class="pagos-list" id="lista-mis-pagos">
+                        <!-- Lista de pagos se cargará aquí -->
+                    </div>
+                </div>
+
+                <!-- Mensajes Section -->
+                <div id="mensajes-section" class="user-section">
+                    <div class="section-header">
+                        <h2>Mensajes al Dueño</h2>
+                        <button class="btn btn-primary" id="btn-nuevo-mensaje"><i class="fas fa-plus"></i> Nuevo Mensaje</button>
+                    </div>
+                    
+                    <div class="mensajes-container">
+                        <div class="mensajes-list" id="lista-mis-mensajes">
+                            <!-- Lista de mensajes se cargará aquí -->
+                        </div>
+                        
+                        <div class="mensaje-form-container">
+                            <form id="form-nuevo-mensaje">
+                                <div class="form-group">
+                                    <label for="asunto-mensaje">Asunto</label>
+                                    <input type="text" id="asunto-mensaje" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contenido-mensaje">Mensaje</label>
+                                    <textarea id="contenido-mensaje" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notificaciones Section -->
+                <div id="notificaciones-section" class="user-section">
+                    <div class="section-header">
+                        <h2>Mis Notificaciones</h2>
+                    </div>
+                    
+                    <div class="notificaciones-list" id="lista-mis-notificaciones">
+                        <!-- Lista de notificaciones se cargará aquí -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal para confirmación de envío de mensaje -->
+    <div id="modal-confirmacion" class="modal">
+        <div class="modal-content">
+            <h2>Mensaje Enviado</h2>
+            <p>Tu mensaje ha sido enviado correctamente al dueño.</p>
+            <button class="btn btn-primary" id="btn-cerrar-modal">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="user.js"></script>
+</body>
+</html>
